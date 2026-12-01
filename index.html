@@ -45,7 +45,17 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
 .avatar img{width:100%;height:100%;object-fit:cover}
 .info{flex:1;min-width:0}
 .info small,.post small{color:var(--muted)}
-.dot{width:9px;height:9px;background:#7eb18c;border-radius:50%;display:inline-block}
+.dot{
+  width:9px;
+  height:9px;
+  background:#7eb18c;
+  border-radius:50%;
+  display:inline-block;
+}
+
+.dot.paused{
+  background:#f4c542;
+}
 .post{padding:14px;border:1px solid var(--border);border-radius:16px;overflow-wrap:anywhere}
 .posthead{display:flex;align-items:center;gap:10px}
 .posthead .avatar{width:34px;height:34px}
@@ -177,9 +187,6 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
 .comment-pagination button:disabled{
   opacity:.4;
   cursor:not-allowed;
-}
- .dot.paused{
-  background:#f4c542;
 }
 
 </style>
