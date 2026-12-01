@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Study Together｜一起讀書</title>
+<title>Study Together｜一起學習</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{
@@ -188,7 +188,7 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
  <div class="auth-wrap card">
   <div class="brand"><div class="logo">📚</div>Study Together</div>
   <h1>一起建立自習室</h1>
-  <p class="muted">使用帳號和密碼登入，和大家一起讀書。</p>
+  <p class="muted">使用帳號和密碼登入，和大家一起學習。</p>
   <input id="authUsername" placeholder="帳號（3～20 位英文字母、數字或底線）" maxlength="20" autocomplete="username">
   <input id="authPassword" type="password" placeholder="密碼（至少 6 位）" autocomplete="current-password">
   <div class="auth-actions">
@@ -196,7 +196,7 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
    <button id="registerBtn" class="secondary">註冊帳號</button>
   </div>
   <div id="authMessage" class="message"></div>
-  <p class="notice">請記住自己的帳號和密碼。此網站不需要填寫真實 Email。</p>
+  <p class="notice">請記住自己的帳號和密碼，不建議使用重要個人資料。</p>
  </div>
 </div>
 
@@ -588,7 +588,7 @@ function updateStats(){
 
 function renderSessions(sessions){
  if(!sessions.length){
-  $("sessionList").innerHTML='<div class="empty">今天還沒有讀書紀錄，開始第一輪吧！</div>';
+  $("sessionList").innerHTML='<div class="empty">今天還沒有學習紀錄，從現在開始吧！</div>';
   return;
  }
 
@@ -615,7 +615,7 @@ goal=Number(localStorage.getItem("studyGoal"))||180;
 
 function setClock(){
  $("clock").textContent=formatTime(secondsLeft);
- $("phaseLabel").textContent=phase==="study"?"📚 專注讀書中":"☕ 休息時間";
+ $("phaseLabel").textContent=phase==="study"?"📚 專注學習中":"☕ 休息時間";
 }
 
 function getDuration(){
@@ -645,7 +645,7 @@ async function completeStudy(){
 
  if(error){
   console.error(error);
-  alert("讀書紀錄儲存失敗："+error.message);
+  alert("學習紀錄儲存失敗："+error.message);
  }else{
   dailyMinutes+=duration;
   updateStats();
@@ -711,7 +711,7 @@ $("resetBtn").onclick=async()=>{
  phase="study";
  secondsLeft=getDuration()*60;
  phaseStartedAt=null;
- $("startBtn").textContent="開始讀書";
+ $("startBtn").textContent="開始學習";
  setClock();
  await setStatus("offline");
 };
@@ -746,7 +746,7 @@ async function refreshCommunity(){
  $("total").textContent=total+" 分鐘";
 
  if(!active.length){
-  $("people").innerHTML='<div class="empty">目前還沒有人開始讀書，成為第一位吧！</div>';
+  $("people").innerHTML='<div class="empty">目前還沒有人開始學習，成為第一位吧！</div>';
  }else{
   $("people").innerHTML=active.map(s=>{
    const p=profileMap[s.user_id];
@@ -756,7 +756,7 @@ async function refreshCommunity(){
     <div class="avatar">${avatarHTML(p.avatar_url)}</div>
     <div class="info">
      <strong>${escapeHtml(p.username)}</strong><br>
-     <small>${studying?"📚 正在讀書":"☕ 正在休息"}</small>
+     <small>${studying?"📚 正在學習":"☕ 正在休息"}</small>
     </div>
     <span class="dot"></span>
    </div>`;
@@ -814,7 +814,7 @@ const paginatedPosts=posts.slice(
 );
 
 if(!posts.length){
-    $("feed").innerHTML='<div class="empty">還沒有人分享讀書日常。</div>';
+    $("feed").innerHTML='<div class="empty">還沒有人分享學習日常。</div>';
     return;
   }
 
@@ -1320,7 +1320,7 @@ $("postBtn").onclick=async()=>{
  const note=$("note").value.trim();
 
  if(!subject||!note){
-  alert("請填寫讀書內容和回報。");
+  alert("請填寫學習內容和回報。");
   return;
  }
 
