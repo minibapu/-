@@ -1638,12 +1638,19 @@ function stopPreview() {
 function playTimerSound() {
   const settings = getSoundSettings();
 
-  if (!settings.enabled) return;
+  console.log("計時結束，準備播放提示音", settings);
+
+  if (!settings.enabled) {
+    console.log("提示音已關閉");
+    return;
+  }
 
   const audio = new Audio(settings.file);
   audio.volume = settings.volume;
 
-  audio.play().catch(error => {
+  audio.play().then(() => {
+    console.log("提示音播放成功");
+  }).catch(error => {
     console.error("提示音播放失敗：", error);
   });
 }
