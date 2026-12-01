@@ -837,10 +837,11 @@ $("startBtn").onclick=async()=>{
   setClock();
 
   if(secondsLeft<=0){
+   console.log("時間到了，準備執行 finishPhase");
    clearInterval(timer);
    await finishPhase();
    if(running) startCountdown();
-  }
+}
  },1000);
 };
 
@@ -851,10 +852,11 @@ function startCountdown(){
   secondsLeft--;
   setClock();
   if(secondsLeft<=0){
+   console.log("時間到了，準備執行 finishPhase");
    clearInterval(timer);
    await finishPhase();
    if(running) startCountdown();
-  }
+}
  },1000);
 }
 
