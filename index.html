@@ -213,23 +213,23 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
 </header>
 
 <section class="hero">
- <h1>今天也一起努力吧。</h1>
- <div class="muted">不必獨自努力，這裡有人和你一起讀書。</div>
+ <h1>線上自習室</h1>
+ <div class="muted">和其他人一起努力，互相鼓勵吧！</div>
  <div class="stats">
-  <div class="stat"><span class="muted">此刻自習中</span><strong id="online">0 人</strong></div>
-  <div class="stat"><span class="muted">今日共同讀書</span><strong id="total">0 分鐘</strong></div>
-  <div class="stat"><span class="muted">我的今日進度</span><strong id="myProgress">0 / 180 分</strong></div>
+  <div class="stat"><span class="muted">自習中人數</span><strong id="online">0 人</strong></div>
+  <div class="stat"><span class="muted">今日共同學習</span><strong id="total">0 分鐘</strong></div>
+  <div class="stat"><span class="muted">今日學習進度</span><strong id="myProgress">0 / 180 分</strong></div>
  </div>
 </section>
 
 <div id="home">
  <div class="grid">
   <div class="card">
-   <div class="heading"><h2>專注計時器</h2><span class="muted" id="phaseLabel">準備開始</span></div>
+   <div class="heading"><h2>學習計時器</h2><span class="muted" id="phaseLabel">準備開始</span></div>
    <div class="timer">
     <div class="time" id="clock">25:00</div>
     <div class="settings">
-     <label>讀書時間（分鐘）
+     <label>學習時間（分鐘）
       <input id="studyDuration" type="number" min="1" max="300" value="25">
      </label>
      <label>休息時間（分鐘）
@@ -237,7 +237,7 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
      </label>
     </div>
     <div class="timer-controls">
-     <button id="startBtn">開始讀書</button>
+     <button id="startBtn">開始學習</button>
      <button id="resetBtn" class="secondary">重設</button>
     </div>
    </div>
@@ -247,11 +247,11 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
     <span>分鐘</span>
     <button id="setGoalBtn" class="secondary">設定</button>
    </div>
-   <div class="notice">讀書結束後會自動進入休息，休息結束後自動開始下一輪。</div>
+   <div class="notice">學習結束後會自動進入休息，休息結束後自動開始下一輪。</div>
   </div>
 
   <div class="card">
-   <div class="heading"><h2>此刻一起讀書的人</h2><span class="muted">即時同步</span></div>
+   <div class="heading"><h2>此刻一起學習的人</h2><span class="muted">即時同步</span></div>
    <div class="people" id="people"><div class="empty">載入中...</div></div>
   </div>
  </div>
@@ -270,29 +270,29 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
   </div>
 
   <div class="card">
-   <div class="heading"><h2>讀書回報</h2></div>
-   <div class="formrow"><input id="subject" placeholder="今天讀了什麼？"></div>
-   <div class="formrow"><input id="note" placeholder="完成了什麼 / 給自己的話"></div>
-   <button class="full" id="postBtn">分享讀書回報</button>
+   <div class="heading"><h2>進度回報</h2></div>
+   <div class="formrow"><input id="subject" placeholder="今天做了什麼？"></div>
+   <div class="formrow"><input id="note" placeholder="給自己/大家的話"></div>
+   <button class="full" id="postBtn">發佈貼文</button>
   </div>
  </div>
 
  <div class="card bottom">
-  <div class="heading"><h2>大家的讀書日常</h2></div>
+  <div class="heading"><h2>鼓勵留言板</h2></div>
   <div class="feed" id="feed"><div class="empty">載入中...</div></div>
  </div>
 </div>
 
 <div id="log" class="hidden">
  <div class="card">
-  <div class="heading"><h2>我的讀書紀錄</h2></div>
+  <div class="heading"><h2>我的學習紀錄</h2></div>
   <div class="stats">
    <div class="stat"><span class="muted">今日累積</span><strong id="logMinutes">0 分鐘</strong></div>
    <div class="stat"><span class="muted">今日目標</span><strong id="logGoal">180 分鐘</strong></div>
    <div class="stat"><span class="muted">目標進度</span><strong id="logPercent">0%</strong></div>
   </div>
   <div class="progress"><div id="logBar" style="width:0%"></div></div>
-  <h3>最近的讀書紀錄</h3>
+  <h3>最近的學習紀錄</h3>
   <div id="sessionList"></div>
  </div>
 </div>
