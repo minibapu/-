@@ -877,6 +877,7 @@ async function loadPosts(){
       </div>
 
       <div class="comment-actions">
+      <div style="color:red;">刪除按鈕測試</div>
         <button class="secondary"
           onclick="toggleCommentLike(${c.id})">
           ${liked?"♥":"♡"} ${likes.length}
@@ -954,6 +955,7 @@ const paginatedComments=postComments.slice(
         </div>
 
        <div class="comments-list">
+       <div style="color:blue;">分頁測試</div>
   ${paginatedComments.map(renderComment).join("")}
 </div>
 
