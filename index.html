@@ -1535,6 +1535,45 @@ async function saveNickname(){
   alert("暱稱儲存成功！");
   await refreshCommunity();
 }
+ // ===== Bug 問題回報 =====
+
+async function submitBugReport(){
+  if(!currentUser){
+    alert("請先登入！");
+    return;
+  }
+
+  const category=$("bugCategory").value;
+  const description=$("bugDescription").value.trim();
+
+  if(!category){
+    alert("請選擇問題類型！");
+    return;
+  }
+
+  if(!description){
+    alert("請輸入問題描述！");
+    return;
+  }
+
+  const {error}=await db
+    .from("bug_reports")
+    .insert({
+      category:category,
+      description:description
+    });
+
+  if(error){
+    console.error("Bug 回報失敗：",error);
+    alert("回報失敗："+error.message);
+    return;
+  }
+
+  alert("回報成功！謝謝你幫助我們改善網站！");
+
+  $("bugCategory").value="";
+  $("bugDescription").value="";
+}
 
 // ===== 提示音設定 =====
 
