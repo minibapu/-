@@ -1095,7 +1095,87 @@ async function deleteComment(commentId){
     alert("只能刪除自己的留言。");
     return;
   }
- 
+
+  // 查詢這則留言底下的回覆
+  const {data:replies,error:replyError}=await db
+    .from("study_comments")
+    .select("id")
+    .eq("parent_comment_id",commentId);
+
+  if(replyError){
+    alert("讀取回覆失敗："+replyError.message);
+    return;
+  }
+
+  // 刪除底下所有回覆
+  if(replies && replies.length){
+    const replyIds=replies.map(r=>r.id);
+
+    const {error:deleteRepliesError}=await db
+      .from("study_comments")
+      .delete()
+      .in("id",replyIds);
+
+    if(deleteRepliesError){
+      alert("刪除回覆失敗："+deleteRepliesError.message);
+      return;
+    }
+  }
+
+  // 刪除原本的留言
+  const {error}=await db
+    .from("study_comments")
+    .delete()
+    .eq("id",commentId)
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    alert("刪除留言失敗："+error.message);
+    return;
+  }
+
+  await loadPosts();
+}
+
+
+async function toggleCommentLike(commentId){
+  const {data:existing,error:findError}=await db
+    .from("comment_likes")
+    .select("id")
+    .eq("comment_id",commentId)
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+
+  if(findError){
+    alert("讀取留言愛心失敗："+findError.message);
+    return;
+  }
+
+  if(existing){
+    const {error}=await db.from("comment_likes")
+      .delete()
+      .eq("id",existing.id);
+
+    if(error){
+      alert("取消愛心失敗："+error.message);
+      return;
+    }
+  }else{
+    const {error}=await db.from("comment_likes")
+      .insert({
+        comment_id:commentId,
+        user_id:currentUser.id
+      });
+
+    if(error){
+      alert("新增愛心失敗："+error.message);
+      return;
+    }
+  }
+
+  await loadPosts();
+}
+
 async function deletePost(postId){
   if(!confirm("確定要刪除這篇貼文嗎？底下所有留言和回覆也會一起刪除。")) return;
 
@@ -1174,87 +1254,6 @@ async function deletePost(postId){
   if(error){
     alert("刪除貼文失敗："+error.message);
     return;
-  }
-
-  await loadPosts();
-}
-
-
-  // 查詢這則留言底下的回覆
-  const {data:replies,error:replyError}=await db
-    .from("study_comments")
-    .select("id")
-    .eq("parent_comment_id",commentId);
-
-  if(replyError){
-    alert("讀取回覆失敗："+replyError.message);
-    return;
-  }
-
-  // 刪除底下所有回覆
-  if(replies && replies.length){
-    const replyIds=replies.map(r=>r.id);
-
-    const {error:deleteRepliesError}=await db
-      .from("study_comments")
-      .delete()
-      .in("id",replyIds);
-
-    if(deleteRepliesError){
-      alert("刪除回覆失敗："+deleteRepliesError.message);
-      return;
-    }
-  }
-
-  // 刪除原本的留言
-  const {error}=await db
-    .from("study_comments")
-    .delete()
-    .eq("id",commentId)
-    .eq("user_id",currentUser.id);
-
-  if(error){
-    alert("刪除留言失敗："+error.message);
-    return;
-  }
-
-  await loadPosts();
-}
-
-
-async function toggleCommentLike(commentId){
-  const {data:existing,error:findError}=await db
-    .from("comment_likes")
-    .select("id")
-    .eq("comment_id",commentId)
-    .eq("user_id",currentUser.id)
-    .maybeSingle();
-
-  if(findError){
-    alert("讀取留言愛心失敗："+findError.message);
-    return;
-  }
-
-  if(existing){
-    const {error}=await db.from("comment_likes")
-      .delete()
-      .eq("id",existing.id);
-
-    if(error){
-      alert("取消愛心失敗："+error.message);
-      return;
-    }
-  }else{
-    const {error}=await db.from("comment_likes")
-      .insert({
-        comment_id:commentId,
-        user_id:currentUser.id
-      });
-
-    if(error){
-      alert("新增愛心失敗："+error.message);
-      return;
-    }
   }
 
   await loadPosts();
