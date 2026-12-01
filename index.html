@@ -195,7 +195,58 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
 #displayName + button{
   margin-top:4px;
 }
+/* 提示音開關 */
 
+.switch-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  cursor:pointer;
+  margin:12px 0;
+}
+
+.switch{
+  position:relative;
+  display:inline-block;
+  width:48px;
+  height:26px;
+  flex-shrink:0;
+}
+
+.switch input{
+  opacity:0;
+  width:0;
+  height:0;
+}
+
+.switch-slider{
+  position:absolute;
+  cursor:pointer;
+  inset:0;
+  background:#ccc;
+  border-radius:30px;
+  transition:.25s;
+}
+
+.switch-slider::before{
+  content:"";
+  position:absolute;
+  width:20px;
+  height:20px;
+  left:3px;
+  bottom:3px;
+  background:white;
+  border-radius:50%;
+  transition:.25s;
+}
+
+.switch input:checked + .switch-slider{
+  background:#7eb18c;
+}
+
+.switch input:checked + .switch-slider::before{
+  transform:translateX(22px);
+}
 </style>
 </head>
 <body>
@@ -338,10 +389,14 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
     <div class="sound-card">
       <h3>計時結束提示音</h3>
 
-      <label>
-        <input type="checkbox" id="soundEnabled" checked>
-        開啟提示音
-      </label>
+     <label class="switch-row" for="soundEnabled">
+  <span>開啟提示音</span>
+
+  <span class="switch">
+    <input type="checkbox" id="soundEnabled" checked>
+    <span class="switch-slider"></span>
+  </span>
+</label>
 
       <label for="soundSelect">選擇提示音</label>
       <select id="soundSelect">
