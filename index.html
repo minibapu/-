@@ -315,6 +315,19 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
       <h2>個人設定</h2>
     </div>
 
+   <div class="sound-card">
+  <h3>個人暱稱</h3>
+
+  <label for="displayName">設定你的暱稱</label>
+  <input
+    type="text"
+    id="displayName"
+    placeholder="輸入想顯示的暱稱"
+    maxlength="20"
+  >
+
+  <button onclick="saveNickname()">儲存暱稱</button>
+</div>
     <div class="sound-card">
       <h3>計時結束提示音</h3>
 
@@ -472,9 +485,29 @@ async function enterApp(){
   return;
  }
 
- profile = data;
- $("myName").textContent = profile.username;
- renderMyAvatar();
+profile = data;
+
+// 舊帳號尚未設定暱稱時，使用原本的帳號名稱
+if(!profile.display_name){
+  profile.display_name = profile.username;
+
+  const {error:updateError} = await db
+    .from("profiles")
+    .update({display_name:profile.username})
+    .eq("id",currentUser.id);
+
+  if(updateError){
+    console.error("預設暱稱儲存失敗：",updateError.message);
+  }
+}
+
+// 更新畫面上的名稱
+$("myName").textContent = profile.display_name;
+
+// 設定頁自動填入目前暱稱
+$("displayName").value = profile.display_name;
+
+renderMyAvatar();
  renderAvatarPicker();
 
  await loadDailyData();
@@ -1381,7 +1414,35 @@ async function initialize(){
   await enterApp();
  }
 }
- 
+async function saveNickname(){
+  if(!currentUser) return;
+
+  const nickname=$("displayName").value.trim();
+
+  if(!nickname){
+    alert("請輸入暱稱！");
+    return;
+  }
+
+  const {error}=await db
+    .from("profiles")
+    .update({display_name:nickname})
+    .eq("id",currentUser.id);
+
+  if(error){
+    alert("暱稱儲存失敗："+error.message);
+    return;
+  }
+
+  // 更新目前使用者的個人資料
+  profile.display_name=nickname;
+
+  // 更新畫面
+  $("myName").textContent=nickname;
+
+  alert("暱稱儲存成功！");
+  await refreshCommunity();
+}
 
 // ===== 提示音設定 =====
 
