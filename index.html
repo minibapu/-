@@ -854,18 +854,6 @@ async function loadPosts(){
 
     commentLikeMap[l.comment_id].push(l.user_id);
   });
-
-  // 顯示留言
-  function renderComment(c){
-    const user=profileMap[c.user_id]||{};
-    const likes=commentLikeMap[c.id]||[];
-    const liked=likes.includes(currentUser.id);
-   console.log(
-  "留言內容：",c.content,
-  "留言作者：",c.user_id,
-  "目前登入：",currentUser.id,
-  "是否本人：",c.user_id===currentUser.id
-);
     const time=new Date(c.created_at).toLocaleString("zh-TW");
 
     const replies=allComments.filter(x=>x.parent_comment_id===c.id);
@@ -892,11 +880,10 @@ async function loadPosts(){
             回覆
           </button>
 
-          ${c.user_id===currentUser.id?
-            `<button class="secondary"
-              onclick="deleteComment(${c.id})">
-              刪除
-            </button>`:""}
+      <button class="secondary"
+  onclick="deleteComment(${c.id})">
+  刪除
+</button>
         </div>
 
         ${replies.length?
