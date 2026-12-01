@@ -1604,13 +1604,11 @@ function loadSoundSettings() {
 
   $("soundEnabled").checked = settings.enabled;
   $("soundSelect").value = settings.file;
-  $("soundVolume").value = settings.volume;
 }
 
 function saveSoundSettings() {
   localStorage.setItem("soundEnabled", $("soundEnabled").checked);
   localStorage.setItem("soundFile", $("soundSelect").value);
-  localStorage.setItem("soundVolume", $("soundVolume").value);
 }
 
 function previewSound() {
@@ -1618,7 +1616,7 @@ function previewSound() {
 
   const settings = getSoundSettings();
   previewAudio = new Audio(settings.file);
-  previewAudio.volume = settings.volume;
+  previewAudio.volume = 1;
 
   previewAudio.play().catch(error => {
     alert("音效播放失敗，請確認音檔是否存在。");
