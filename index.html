@@ -403,14 +403,44 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
         <option value="sounds/音效1.mp3">音效 1</option>
       </select>
 
-      <div class="timer-controls">
+            <div class="timer-controls">
         <button onclick="previewSound()">試聽</button>
         <button class="secondary" onclick="stopPreview()">停止</button>
       </div>
     </div>
-  </div>
-</div>
 
+    <!-- Bug 回報 -->
+    <div class="sound-card">
+      <h3>問題回報</h3>
+
+      <p class="muted">
+        遇到網站問題嗎？歡迎告訴我們！
+      </p>
+
+      <label for="bugCategory">問題類型</label>
+      <select id="bugCategory">
+        <option value="">請選擇問題類型</option>
+        <option value="登入問題">登入問題</option>
+        <option value="計時器問題">計時器問題</option>
+        <option value="個人設定">個人設定</option>
+        <option value="貼文與留言">貼文與留言</option>
+        <option value="其他">其他</option>
+      </select>
+
+      <label for="bugDescription">問題描述</label>
+      <textarea
+        id="bugDescription"
+        placeholder="請描述你遇到的問題..."
+        rows="5"
+        maxlength="2000"
+      ></textarea>
+
+      <button onclick="submitBugReport()">
+        送出回報
+      </button>
+    </div>
+
+  </div>
 </div>
 
 <script>
