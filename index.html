@@ -956,7 +956,7 @@ const paginatedComments=postComments.slice(
   ${paginatedComments.map(renderComment).join("")}
 </div>
 
-${true?`
+${totalPages>1?`
   <div class="comment-pagination">
     <button class="secondary"
       ${currentPage===1?"disabled":""}
