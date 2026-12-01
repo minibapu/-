@@ -1075,10 +1075,28 @@ async function replyComment(commentId,postId){
   await loadPosts();
 }
 
-async function deleteComment(commentId){
-  if(!confirm("確定要刪除這則留言嗎？其下的回覆也會一併刪除。")) return;
 
-  // 先讀取這則留言底下的回覆
+async function deleteComment(commentId){
+  if(!confirm("確定要刪除這則留言嗎？")) return;
+
+  // 先確認這則留言是不是自己的
+  const {data:comment,error:commentError}=await db
+    .from("study_comments")
+    .select("id,user_id")
+    .eq("id",commentId)
+    .single();
+
+  if(commentError || !comment){
+    alert("找不到這則留言："+(commentError?.message||""));
+    return;
+  }
+
+  if(comment.user_id !== currentUser.id){
+    alert("只能刪除自己的留言。");
+    return;
+  }
+
+  // 查詢這則留言底下的回覆
   const {data:replies,error:replyError}=await db
     .from("study_comments")
     .select("id")
@@ -1089,15 +1107,14 @@ async function deleteComment(commentId){
     return;
   }
 
-  // 先刪除底下的回覆
+  // 刪除底下所有回覆
   if(replies && replies.length){
     const replyIds=replies.map(r=>r.id);
 
     const {error:deleteRepliesError}=await db
       .from("study_comments")
       .delete()
-      .in("id",replyIds)
-      .eq("user_id",currentUser.id);
+      .in("id",replyIds);
 
     if(deleteRepliesError){
       alert("刪除回覆失敗："+deleteRepliesError.message);
@@ -1105,7 +1122,7 @@ async function deleteComment(commentId){
     }
   }
 
-  // 再刪除原本的留言
+  // 刪除原本的留言
   const {error}=await db
     .from("study_comments")
     .delete()
@@ -1119,6 +1136,7 @@ async function deleteComment(commentId){
 
   await loadPosts();
 }
+
 
 async function toggleCommentLike(commentId){
   const {data:existing,error:findError}=await db
