@@ -1621,7 +1621,7 @@ function previewSound() {
 
   const settings = getSoundSettings();
   previewAudio = new Audio(settings.file);
-  previewAudio.volume = 1;
+  previewAudio.volume = 0.7;
 
   previewAudio.play().catch(error => {
     alert("音效播放失敗，請確認音檔是否存在。");
@@ -1640,19 +1640,12 @@ function stopPreview() {
 function playTimerSound() {
   const settings = getSoundSettings();
 
-  console.log("計時結束，準備播放提示音", settings);
-
-  if (!settings.enabled) {
-    console.log("提示音已關閉");
-    return;
-  }
+  if (!settings.enabled) return;
 
   const audio = new Audio(settings.file);
-  audio.volume = settings.volume;
+  audio.volume = 0.7;
 
-  audio.play().then(() => {
-    console.log("提示音播放成功");
-  }).catch(error => {
+  audio.play().catch(error => {
     console.error("提示音播放失敗：", error);
   });
 }
