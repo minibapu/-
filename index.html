@@ -877,22 +877,23 @@ async function loadPosts(){
       </div>
 
       <div class="comment-actions">
-        <button class="secondary"
-          onclick="toggleCommentLike(${c.id})">
-          ${liked?"♥":"♡"} ${likes.length}
-        </button>
+  <button class="secondary"
+    onclick="toggleCommentLike(${c.id})">
+    ${liked?"♥":"♡"} ${likes.length}
+  </button>
 
-        <button class="secondary"
-          onclick="replyComment(${c.id},${c.post_id})">
-          回覆
-        </button>
+  <button class="secondary"
+    onclick="replyComment(${c.id},${c.post_id})">
+    回覆
+  </button>
 
-        <button class="secondary"
-  onclick="deleteComment(${c.id})">
-  刪除
-</button>
-      </div>
-
+  ${c.user_id===currentUser.id?`
+    <button class="secondary"
+      onclick="deleteComment(${c.id})">
+      刪除
+    </button>
+  `:""}
+</div>
       ${replies.length?`
         <div class="comment-replies">
           ${replies.map(renderComment).join("")}
@@ -952,11 +953,10 @@ const paginatedComments=postComments.slice(
         </div>
 
        <div class="comments-list">
-       <div style="color:blue;">分頁測試</div>
   ${paginatedComments.map(renderComment).join("")}
 </div>
 
-${totalPages>1?`
+${true?`
   <div class="comment-pagination">
     <button class="secondary"
       ${currentPage===1?"disabled":""}
