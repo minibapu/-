@@ -178,6 +178,9 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
   opacity:.4;
   cursor:not-allowed;
 }
+ .dot.paused{
+  background:#f4c542;
+}
 
 </style>
 </head>
@@ -251,7 +254,7 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
   </div>
 
   <div class="card">
-   <div class="heading"><h2>此刻一起學習的人</h2><span class="muted">即時同步</span></div>
+   <div class="heading"><h2>目前在線同伴</h2><span class="muted">即時同步</span></div>
    <div class="people" id="people"><div class="empty">載入中...</div></div>
   </div>
  </div>
@@ -549,7 +552,7 @@ $("avatarFile").onchange = async e=>{
 async function setStatus(status){
  if(!currentUser)return;
 
- const endsAt = status==="offline" ? null :
+const endsAt = (status==="offline" || status==="paused") ? null :
   new Date(Date.now()+secondsLeft*1000).toISOString();
 
  const {error}=await db.from("user_status").upsert({
@@ -669,7 +672,7 @@ $("startBtn").onclick=async()=>{
   clearInterval(timer);
   running=false;
   $("startBtn").textContent="繼續";
-  await setStatus("offline");
+ await setStatus("paused");
   return;
  }
 
@@ -737,8 +740,10 @@ async function refreshCommunity(){
  (profiles||[]).forEach(p=>profileMap[p.id]=p);
 
  const active=(statuses||[]).filter(s=>
-  s.status==="studying"||s.status==="resting"
- );
+  s.status==="studying"||
+  s.status==="resting"||
+  s.status==="paused"
+);
 
  $("online").textContent=active.filter(s=>s.status==="studying").length+" 人";
 
@@ -752,13 +757,14 @@ async function refreshCommunity(){
    const p=profileMap[s.user_id];
    if(!p)return "";
    const studying=s.status==="studying";
+const paused=s.status==="paused";
    return `<div class="person">
     <div class="avatar">${avatarHTML(p.avatar_url)}</div>
     <div class="info">
      <strong>${escapeHtml(p.username)}</strong><br>
-     <small>${studying?"📚 正在學習":"☕ 正在休息"}</small>
+    <small>${paused?"⏸ 暫停中":studying?"📚 正在學習":"☕ 正在休息"}</small>
     </div>
-    <span class="dot"></span>
+    <span class="dot ${paused?"paused":""}"></span>
    </div>`;
   }).join("");
  }
