@@ -1095,6 +1095,90 @@ async function deleteComment(commentId){
     alert("只能刪除自己的留言。");
     return;
   }
+ 
+async function deletePost(postId){
+  if(!confirm("確定要刪除這篇貼文嗎？底下所有留言和回覆也會一起刪除。")) return;
+
+  // 確認貼文是自己發布的
+  const {data:post,error:postError}=await db
+    .from("study_posts")
+    .select("id,user_id")
+    .eq("id",postId)
+    .single();
+
+  if(postError || !post){
+    alert("找不到這篇貼文："+(postError?.message||""));
+    return;
+  }
+
+  if(post.user_id!==currentUser.id){
+    alert("只能刪除自己的貼文。");
+    return;
+  }
+
+  // 讀取貼文底下所有留言
+  const {data:comments,error:commentsError}=await db
+    .from("study_comments")
+    .select("id")
+    .eq("post_id",postId);
+
+  if(commentsError){
+    alert("讀取留言失敗："+commentsError.message);
+    return;
+  }
+
+  // 刪除所有留言的愛心
+  const commentIds=(comments||[]).map(c=>c.id);
+
+  if(commentIds.length){
+    const {error}=await db
+      .from("comment_likes")
+      .delete()
+      .in("comment_id",commentIds);
+
+    if(error){
+      alert("刪除留言愛心失敗："+error.message);
+      return;
+    }
+  }
+
+  // 刪除貼文底下所有留言
+  const {error:deleteCommentsError}=await db
+    .from("study_comments")
+    .delete()
+    .eq("post_id",postId);
+
+  if(deleteCommentsError){
+    alert("刪除留言失敗："+deleteCommentsError.message);
+    return;
+  }
+
+  // 刪除貼文愛心
+  const {error:deleteLikesError}=await db
+    .from("study_likes")
+    .delete()
+    .eq("post_id",postId);
+
+  if(deleteLikesError){
+    alert("刪除貼文愛心失敗："+deleteLikesError.message);
+    return;
+  }
+
+  // 最後刪除貼文
+  const {error}=await db
+    .from("study_posts")
+    .delete()
+    .eq("id",postId)
+    .eq("user_id",currentUser.id);
+
+  if(error){
+    alert("刪除貼文失敗："+error.message);
+    return;
+  }
+
+  await loadPosts();
+}
+
 
   // 查詢這則留言底下的回覆
   const {data:replies,error:replyError}=await db
