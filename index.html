@@ -854,45 +854,55 @@ async function loadPosts(){
 
     commentLikeMap[l.comment_id].push(l.user_id);
   });
-    const time=new Date(c.created_at).toLocaleString("zh-TW");
+    
+ function renderComment(c){
+  const user=profileMap[c.user_id]||{};
+  const likes=commentLikeMap[c.id]||[];
+  const liked=likes.includes(currentUser.id);
+  const time=new Date(c.created_at).toLocaleString("zh-TW");
 
-    const replies=allComments.filter(x=>x.parent_comment_id===c.id);
+  const replies=allComments.filter(
+    x=>x.parent_comment_id===c.id
+  );
 
-    return `
-      <div class="comment">
-        <div class="comment-head">
-          <strong>${escapeHtml(user.username||"讀者")}</strong>
-          <small>${time}</small>
-        </div>
-
-        <div class="comment-content">
-          ${escapeHtml(c.content)}
-        </div>
-
-        <div class="comment-actions">
-          <button class="secondary"
-            onclick="toggleCommentLike(${c.id})">
-            ${liked?"♥":"♡"} ${likes.length}
-          </button>
-
-          <button class="secondary"
-            onclick="replyComment(${c.id},${c.post_id})">
-            回覆
-          </button>
-
-      <button class="secondary"
-  onclick="deleteComment(${c.id})">
-  刪除
-</button>
-        </div>
-
-        ${replies.length?
-          `<div class="comment-replies">
-            ${replies.map(renderComment).join("")}
-          </div>`:""}
+  return `
+    <div class="comment">
+      <div class="comment-head">
+        <strong>${escapeHtml(user.username||"讀者")}</strong>
+        <small>${time}</small>
       </div>
-    `;
-  }
+
+      <div class="comment-content">
+        ${escapeHtml(c.content)}
+      </div>
+
+      <div class="comment-actions">
+        <button class="secondary"
+          onclick="toggleCommentLike(${c.id})">
+          ${liked?"♥":"♡"} ${likes.length}
+        </button>
+
+        <button class="secondary"
+          onclick="replyComment(${c.id},${c.post_id})">
+          回覆
+        </button>
+
+        ${c.user_id===currentUser.id?`
+          <button class="secondary"
+            onclick="deleteComment(${c.id})">
+            刪除
+          </button>
+        `:""}
+      </div>
+
+      ${replies.length?`
+        <div class="comment-replies">
+          ${replies.map(renderComment).join("")}
+        </div>
+      `:""}
+    </div>
+  `;
+}
 
   $("feed").innerHTML=posts.map(p=>{
     const user=profileMap[p.user_id]||{};
