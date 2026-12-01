@@ -160,6 +160,24 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
 .comment-input-row button{
   flex-shrink:0;
 }
+ .comment-pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:12px;
+  margin:14px 0;
+  flex-wrap:wrap;
+}
+
+.comment-pagination span{
+  font-size:14px;
+  opacity:.75;
+}
+
+.comment-pagination button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
 
 </style>
 </head>
@@ -749,7 +767,13 @@ async function refreshCommunity(){
 }
 
 
+// 留言分頁
+let commentPages = {};
 
+function changeCommentPage(postId, page){
+  commentPages[postId] = page;
+  loadPosts();
+}
 async function loadPosts(){
   const {data,error}=await db.from("study_posts")
     .select("*")
@@ -884,8 +908,27 @@ async function loadPosts(){
     const liked=postLikes.includes(currentUser.id);
 
     const postComments=allComments.filter(
-      c=>c.post_id===p.id && !c.parent_comment_id
-    );
+  c=>c.post_id===p.id && !c.parent_comment_id
+);
+
+// 留言分頁設定
+const commentsPerPage=5;
+const totalPages=Math.max(1,Math.ceil(postComments.length/commentsPerPage));
+
+if(!commentPages[p.id]){
+  commentPages[p.id]=1;
+}
+
+if(commentPages[p.id]>totalPages){
+  commentPages[p.id]=totalPages;
+}
+
+const currentPage=commentPages[p.id];
+
+const paginatedComments=postComments.slice(
+  (currentPage-1)*commentsPerPage,
+  currentPage*commentsPerPage
+);
 
     return `
       <div class="post">
@@ -907,11 +950,27 @@ async function loadPosts(){
           </button>
         </div>
 
-        <div class="comments-area">
-          <div class="comments-list">
-            ${postComments.map(renderComment).join("")}
-          </div>
+       <div class="comments-list">
+  ${paginatedComments.map(renderComment).join("")}
+</div>
 
+${totalPages>1?`
+  <div class="comment-pagination">
+    <button class="secondary"
+      ${currentPage===1?"disabled":""}
+      onclick="changeCommentPage(${p.id},${currentPage-1})">
+      上一頁
+    </button>
+
+    <span>第 ${currentPage} / ${totalPages} 頁</span>
+
+    <button class="secondary"
+      ${currentPage===totalPages?"disabled":""}
+      onclick="changeCommentPage(${p.id},${currentPage+1})">
+      下一頁
+    </button>
+  </div>
+`:""}
           <div class="comment-input-row">
             <input id="commentInput-${p.id}"
               placeholder="寫下留言...">
