@@ -770,6 +770,14 @@ async function refreshCommunity(){
 // 留言分頁
 let commentPages = {};
 
+ // 貼文分頁
+let postPage = 1;
+
+function changePostPage(page){
+  postPage = page;
+  loadPosts();
+}
+
 function changeCommentPage(postId, page){
   commentPages[postId] = page;
   loadPosts();
@@ -785,9 +793,27 @@ async function loadPosts(){
     return;
   }
 
-  const posts=data||[];
+ const posts=data||[];
 
-  if(!posts.length){
+// 貼文分頁設定
+const postsPerPage=5;
+const totalPostPages=Math.max(
+  1,
+  Math.ceil(posts.length/postsPerPage)
+);
+
+if(postPage>totalPostPages){
+  postPage=totalPostPages;
+}
+
+const currentPostPage=postPage;
+
+const paginatedPosts=posts.slice(
+  (currentPostPage-1)*postsPerPage,
+  currentPostPage*postsPerPage
+);
+
+if(!posts.length){
     $("feed").innerHTML='<div class="empty">還沒有人分享讀書日常。</div>';
     return;
   }
@@ -908,7 +934,7 @@ ${c.user_id===currentUser.id?`
   `;
 }
 
-  $("feed").innerHTML=posts.map(p=>{
+$("feed").innerHTML=paginatedPosts.map(p=>{
     const user=profileMap[p.user_id]||{};
     const time=new Date(p.created_at).toLocaleString("zh-TW");
     const postLikes=likeMap[p.id]||[];
@@ -997,6 +1023,27 @@ ${totalPages>1?`
       </div>
     `;
   }).join("");
+
+// 貼文分頁按鈕
+if(totalPostPages>1){
+  $("feed").innerHTML+=`
+    <div class="comment-pagination">
+      <button class="secondary"
+        ${currentPostPage===1?"disabled":""}
+        onclick="changePostPage(${currentPostPage-1})">
+        上一頁
+      </button>
+
+      <span>貼文第 ${currentPostPage} / ${totalPostPages} 頁</span>
+
+      <button class="secondary"
+        ${currentPostPage===totalPostPages?"disabled":""}
+        onclick="changePostPage(${currentPostPage+1})">
+        下一頁
+      </button>
+    </div>
+  `;
+}
 }
 
  
