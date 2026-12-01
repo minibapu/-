@@ -675,7 +675,10 @@ async function finishPhase(){
 }
 
 $("startBtn").onclick=async()=>{
+ console.log("按鈕觸發，running =",running);
+
  if(running){
+  console.log("進入暫停分支");
   clearInterval(timer);
   running=false;
   $("startBtn").textContent="繼續";
