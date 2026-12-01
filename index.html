@@ -891,13 +891,11 @@ async function loadPosts(){
     onclick="replyComment(${c.id},${c.post_id})">
     回覆
   </button>
-
-  ${c.user_id===currentUser.id?`
-    <button class="secondary"
-      onclick="deleteComment(${c.id})">
-      刪除
-    </button>
-  `:""}
+<button
+  style="display:inline-block !important; background:red !important; color:white !important;"
+  onclick="deleteComment(${c.id})">
+  刪除測試
+</button>
 </div>
       ${replies.length?`
         <div class="comment-replies">
