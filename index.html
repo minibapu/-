@@ -859,6 +859,11 @@ async function loadPosts(){
   const user=profileMap[c.user_id]||{};
   const likes=commentLikeMap[c.id]||[];
   const liked=likes.includes(currentUser.id);
+  console.log(
+  "留言作者：",c.user_id,
+  "目前登入者：",currentUser.id,
+  "是否本人：",c.user_id===currentUser.id
+);
   const time=new Date(c.created_at).toLocaleString("zh-TW");
 
   const replies=allComments.filter(
