@@ -949,11 +949,18 @@ const paginatedComments=postComments.slice(
         <p>${escapeHtml(p.note)}</p>
 
         <div class="post-actions">
-          <button class="secondary"
-            onclick="togglePostLike(${p.id})">
-            ${liked?"♥":"♡"} ${postLikes.length}
-          </button>
-        </div>
+  <button class="secondary"
+    onclick="togglePostLike(${p.id})">
+    ${liked?"♥":"♡"} ${postLikes.length}
+  </button>
+
+  ${p.user_id===currentUser.id?`
+    <button class="secondary"
+      onclick="deletePost(${p.id})">
+      刪除貼文
+    </button>
+  `:""}
+</div>
 
        <div class="comments-list">
   ${paginatedComments.map(renderComment).join("")}
