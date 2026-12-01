@@ -1072,15 +1072,44 @@ async function replyComment(commentId,postId){
 }
 
 async function deleteComment(commentId){
-  if(!confirm("確定要刪除這則留言嗎？")) return;
+  if(!confirm("確定要刪除這則留言嗎？其下的回覆也會一併刪除。")) return;
 
-  const {error}=await db.from("study_comments")
+  // 先讀取這則留言底下的回覆
+  const {data:replies,error:replyError}=await db
+    .from("study_comments")
+    .select("id")
+    .eq("parent_comment_id",commentId);
+
+  if(replyError){
+    alert("讀取回覆失敗："+replyError.message);
+    return;
+  }
+
+  // 先刪除底下的回覆
+  if(replies && replies.length){
+    const replyIds=replies.map(r=>r.id);
+
+    const {error:deleteRepliesError}=await db
+      .from("study_comments")
+      .delete()
+      .in("id",replyIds)
+      .eq("user_id",currentUser.id);
+
+    if(deleteRepliesError){
+      alert("刪除回覆失敗："+deleteRepliesError.message);
+      return;
+    }
+  }
+
+  // 再刪除原本的留言
+  const {error}=await db
+    .from("study_comments")
     .delete()
     .eq("id",commentId)
     .eq("user_id",currentUser.id);
 
   if(error){
-    alert("刪除失敗："+error.message);
+    alert("刪除留言失敗："+error.message);
     return;
   }
 
