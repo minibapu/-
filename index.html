@@ -881,10 +881,17 @@ $("startBtn").onclick=async()=>{
   return;
  }
 
- if(!phaseStartedAt) phaseStartedAt=new Date().toISOString();
+// 只有全新開始讀書時，才顯示鼓勵視窗
+const isNewStudy = phase === "study" && !phaseStartedAt;
 
- running=true;
- $("startBtn").textContent="暫停";
+if(isNewStudy){
+  showEncouragement();
+}
+
+if(!phaseStartedAt) phaseStartedAt=new Date().toISOString();
+
+running=true;
+$("startBtn").textContent="暫停";
  await setStatus(phase==="study"?"studying":"resting");
 
  timer=setInterval(async()=>{
