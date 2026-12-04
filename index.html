@@ -676,10 +676,12 @@ renderMyAvatar();
  await refreshCommunity();
  await setStatus("offline");
 
- if(refreshTimer) clearInterval(refreshTimer);
- refreshTimer = setInterval(refreshCommunity,10000);
-}
+if(refreshTimer) clearInterval(refreshTimer);
+refreshTimer = setInterval(refreshCommunity,10000);
 
+// 登入成功後顯示歡迎鼓勵語
+showEncouragement("welcome");
+}
 async function logout(){
  clearInterval(timer);
  clearInterval(refreshTimer);
