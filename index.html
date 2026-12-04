@@ -1670,17 +1670,32 @@ const encouragementMessages = [
   "你已經跨出開始的那一步了！"
 ];
 
-function showEncouragement(){
-  const randomIndex = Math.floor(
-    Math.random() * encouragementMessages.length
-  );
+function showEncouragement(type = "study"){
+  let messages = encouragementMessages;
 
-  $("encouragementText").textContent =
-    encouragementMessages[randomIndex];
+  if(type === "welcome"){
+    messages = [
+      "歡迎回來！今天也一起加油吧！",
+      "很高興再次見到你，今天也慢慢進步吧！",
+      "新的一天，讓我們一起累積小小的進步！",
+      "歡迎回到自習室，準備好開始今天的旅程了嗎？"
+    ];
+  }
 
+  if(type === "post"){
+    messages = [
+      "謝謝你分享今天的努力！",
+      "每一份紀錄，都是努力過的證明！",
+      "你的分享也許能成為別人的動力！",
+      "今天的努力值得被好好記錄下來！"
+    ];
+  }
+
+  const randomIndex = Math.floor(Math.random() * messages.length);
+
+  $("encouragementText").textContent = messages[randomIndex];
   $("encouragementModal").classList.remove("hidden");
 }
-
 function closeEncouragement(){
   $("encouragementModal").classList.add("hidden");
 }
