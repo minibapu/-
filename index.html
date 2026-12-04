@@ -261,6 +261,51 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
   display:block;
   margin:18px auto 0;
 }
+ /* 開始讀書鼓勵視窗 */
+#encouragementModal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,.4);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+  padding:20px;
+}
+
+#encouragementModal.hidden{
+  display:none;
+}
+
+.encouragement-box{
+  background:white;
+  width:100%;
+  max-width:360px;
+  padding:30px 24px;
+  border-radius:22px;
+  text-align:center;
+  box-shadow:0 8px 30px rgba(0,0,0,.15);
+}
+
+.encouragement-icon{
+  font-size:42px;
+  margin-bottom:12px;
+}
+
+.encouragement-box h2{
+  margin:0 0 18px;
+  color:#567966;
+}
+
+.encouragement-box p{
+  font-size:17px;
+  line-height:1.8;
+  margin-bottom:24px;
+}
+
+.encouragement-box button{
+  width:100%;
+}
 </style>
 </head>
 <body>
@@ -377,6 +422,17 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
   <h3>最近的學習紀錄</h3>
   <div id="sessionList"></div>
  </div>
+</div>
+ <!-- 開始讀書鼓勵視窗 -->
+<div id="encouragementModal" class="hidden">
+  <div class="encouragement-box">
+    <div class="encouragement-icon">🌱</div>
+    <h2>開始自習！</h2>
+    <p id="encouragementText"></p>
+    <button onclick="closeEncouragement()">
+      我知道了！
+    </button>
+  </div>
 </div>
 
  
@@ -1590,7 +1646,35 @@ async function submitBugReport(){
   $("bugCategory").value="";
   $("bugDescription").value="";
 }
+// ===== 開始讀書鼓勵語 =====
 
+const encouragementMessages = [
+  "今天也願意開始的你，已經很棒了！",
+  "不用一次做到完美，只要比昨天多前進一點點。",
+  "慢慢來也沒關係，重要的是繼續前進。",
+  "專注眼前這一小段時間就好！",
+  "未來的你會感謝現在努力的自己。",
+  "不必急著追上別人，走自己的步調就好。",
+  "讀累了就休息，你不需要一直逼自己。",
+  "今天也一起加油吧！",
+  "每一分鐘的努力，都在慢慢累積。",
+  "你已經跨出開始的那一步了！"
+];
+
+function showEncouragement(){
+  const randomIndex = Math.floor(
+    Math.random() * encouragementMessages.length
+  );
+
+  $("encouragementText").textContent =
+    encouragementMessages[randomIndex];
+
+  $("encouragementModal").classList.remove("hidden");
+}
+
+function closeEncouragement(){
+  $("encouragementModal").classList.add("hidden");
+}
 // ===== 提示音設定 =====
 
 let previewAudio = null;
