@@ -1027,7 +1027,7 @@ const paused=s.status==="paused";
    return `<div class="person">
     <div class="avatar">${avatarHTML(p.avatar_url)}</div>
     <div class="info">
-     <strong>${escapeHtml(p.username)}</strong><br>
+     <strong>${escapeHtml(p.display_name||p.username)}</strong><br>
     <small>${paused?"⏸ 暫停中":studying?"📚 正在學習":"☕ 正在休息"}</small>
     </div>
     <span class="dot ${paused?"paused":""}"></span>
@@ -1171,7 +1171,7 @@ if(!posts.length){
   return `
     <div class="comment">
       <div class="comment-head">
-        <strong>${escapeHtml(user.username||"讀者")}</strong>
+      <strong>${escapeHtml(user.display_name||user.username||"讀者")}</strong>
         <small>${time}</small>
       </div>
 
@@ -1240,7 +1240,7 @@ const paginatedComments=postComments.slice(
         <div class="posthead">
           <div class="avatar">${avatarHTML(user.avatar_url)}</div>
           <div>
-            <strong>${escapeHtml(user.username||"讀者")}</strong>
+      <strong>${escapeHtml(user.display_name||user.username||"讀者")}</strong>
             <br><small>${time}</small>
           </div>
         </div>
