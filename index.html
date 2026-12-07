@@ -1381,6 +1381,7 @@ async function submitComment(postId){
   }
 
   await loadPosts();
+  showEncouragement("comment");
 }
 
 async function replyComment(commentId,postId){
@@ -1401,8 +1402,8 @@ async function replyComment(commentId,postId){
   }
 
   await loadPosts();
+  showEncouragement("comment");
 }
-
 
 async function deleteComment(commentId){
   if(!confirm("確定要刪除這則留言嗎？")) return;
