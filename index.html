@@ -1538,28 +1538,30 @@ async function toggleCommentLike(commentId){
 
 
 $("postBtn").onclick=async()=>{
- const subject=$("subject").value.trim();
- const note=$("note").value.trim();
+  const subject=$("subject").value.trim();
+  const note=$("note").value.trim();
 
- if(!subject||!note){
-  alert("請填寫學習內容和回報。");
-  return;
- }
+  if(!subject||!note){
+    alert("請填寫學習內容和回報。");
+    return;
+  }
 
- const {error}=await db.from("study_posts").insert({
-  user_id:currentUser.id,subject,note
- });
+  const {error}=await db.from("study_posts").insert({
+    user_id:currentUser.id,subject,note
+  });
 
- if(error){
-  alert("回報失敗："+error.message);
-  return;
- }
+  if(error){
+    alert("回報失敗："+error.message);
+    return;
+  }
 
- $("subject").value="";
- $("note").value="";
- await loadPosts();
+  $("subject").value="";
+  $("note").value="";
+  await loadPosts();
+
+  // 貼文成功後顯示鼓勵語
+  showEncouragement("post");
 };
- showEncouragement("post");
 
 document.querySelectorAll("[data-tab]").forEach(btn=>{
  btn.onclick=()=>{
