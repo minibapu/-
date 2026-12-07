@@ -514,6 +514,50 @@ input{border:1px solid var(--border);border-radius:12px;padding:11px;background:
 </div>
 
 <script>
+ // ===== 開始讀書鼓勵語 =====
+
+const encouragementMessages = [
+  "今天也願意開始的你，已經很棒了！",
+  "不用一次做到完美，只要比昨天多前進一點點。",
+  "慢慢來也沒關係，重要的是繼續前進。",
+  "專注眼前這一小段時間就好！",
+  "未來的你會感謝現在努力的自己。",
+  "不必急著追上別人，走自己的步調就好。",
+  "讀累了就休息，你不需要一直逼自己。",
+  "今天也一起加油吧！",
+  "每一分鐘的努力，都在慢慢累積。",
+  "你已經跨出開始的那一步了！"
+];
+
+function showEncouragement(type = "study"){
+  let messages = encouragementMessages;
+
+  if(type === "welcome"){
+    messages = [
+      "歡迎回來！今天也一起加油吧！",
+      "很高興再次見到你，今天也慢慢進步吧！",
+      "新的一天，讓我們一起累積小小的進步！",
+      "歡迎回到自習室，準備好開始今天的旅程了嗎？"
+    ];
+  }
+
+  if(type === "post"){
+    messages = [
+      "謝謝你分享今天的努力！",
+      "每一份紀錄，都是努力過的證明！",
+      "你的分享也許能成為別人的動力！",
+      "今天的努力值得被好好記錄下來！"
+    ];
+  }
+
+  const randomIndex = Math.floor(Math.random() * messages.length);
+
+  $("encouragementText").textContent = messages[randomIndex];
+  $("encouragementModal").classList.remove("hidden");
+}
+function closeEncouragement(){
+  $("encouragementModal").classList.add("hidden");
+}
 const SUPABASE_URL = "https://brcgvkwqjbnxopgzgdpt.supabase.co";
 const SUPABASE_KEY = "sb_publishable_NEzZkcZvfd5B6EsUafQjfA_DCi2PzE8";
 
@@ -1658,50 +1702,7 @@ async function submitBugReport(){
   $("bugCategory").value="";
   $("bugDescription").value="";
 }
-// ===== 開始讀書鼓勵語 =====
 
-const encouragementMessages = [
-  "今天也願意開始的你，已經很棒了！",
-  "不用一次做到完美，只要比昨天多前進一點點。",
-  "慢慢來也沒關係，重要的是繼續前進。",
-  "專注眼前這一小段時間就好！",
-  "未來的你會感謝現在努力的自己。",
-  "不必急著追上別人，走自己的步調就好。",
-  "讀累了就休息，你不需要一直逼自己。",
-  "今天也一起加油吧！",
-  "每一分鐘的努力，都在慢慢累積。",
-  "你已經跨出開始的那一步了！"
-];
-
-function showEncouragement(type = "study"){
-  let messages = encouragementMessages;
-
-  if(type === "welcome"){
-    messages = [
-      "歡迎回來！今天也一起加油吧！",
-      "很高興再次見到你，今天也慢慢進步吧！",
-      "新的一天，讓我們一起累積小小的進步！",
-      "歡迎回到自習室，準備好開始今天的旅程了嗎？"
-    ];
-  }
-
-  if(type === "post"){
-    messages = [
-      "謝謝你分享今天的努力！",
-      "每一份紀錄，都是努力過的證明！",
-      "你的分享也許能成為別人的動力！",
-      "今天的努力值得被好好記錄下來！"
-    ];
-  }
-
-  const randomIndex = Math.floor(Math.random() * messages.length);
-
-  $("encouragementText").textContent = messages[randomIndex];
-  $("encouragementModal").classList.remove("hidden");
-}
-function closeEncouragement(){
-  $("encouragementModal").classList.add("hidden");
-}
 // ===== 提示音設定 =====
 
 let previewAudio = null;
