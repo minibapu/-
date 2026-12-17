@@ -727,7 +727,7 @@ renderMyAvatar();
  await setStatus("offline");
 
 if(refreshTimer) clearInterval(refreshTimer);
-refreshTimer = setInterval(refreshCommunity,10000);
+refreshTimer = setInterval(() => refreshCommunity(false),10000);
 
 // 登入成功後顯示歡迎鼓勵語
 showEncouragement("welcome");
@@ -993,7 +993,7 @@ $("studyDuration").onchange=()=>{
 };
 $("restDuration").onchange=()=>{};
 
-async function refreshCommunity(){
+async function refreshCommunity(updatePosts = true){
  if(!currentUser)return;
 
  const [{data:statuses},{data:profiles},{data:sessions}] = await Promise.all([
@@ -1035,7 +1035,7 @@ const paused=s.status==="paused";
   }).join("");
  }
 
- await loadPosts();
+ if(updatePosts) await loadPosts();
 }
 
 
